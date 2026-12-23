@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Retour au tableau, Buggy Body</title>
+<style>body{margin:0;background:#141828;color:#eef1f9;font:18px/1.6 system-ui,sans-serif}main{max-width:36rem;margin:0 auto;padding:3rem 1.25rem}h1{color:#ffc928}</style>
+</head>
+<body>
+<main><h1>Retour au tableau</h1><p id="mot">Cette page sert seulement à terminer une connexion lancée depuis l'application privée « Buggy Body tableau ».</p></main>
+<script>
+// Renvoie la réponse de TikTok à l'application, sur l'ordinateur de la personne. Rien n'est enregistré ici.
+const q = new URLSearchParams(location.search);
+if (q.get('state') && (q.get('code') || q.get('error'))) {
+  document.getElementById('mot').textContent = "Si rien ne se passe, vérifie que le tableau est ouvert sur ce PC, puis recommence la connexion.";
+  location.replace('http://127.0.0.1:4870/retour/tiktok' + location.search);
+}
+</script>
+</body>
+</html>
